@@ -1,0 +1,1672 @@
+<!-- :::::  Created By Anand Maurya ::::: -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <meta name="theme-color" content="#7b2cbf">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Nursing Duty">
+
+    <title>🩺 Nursing Officer Duty Schedule</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6fa;
+            color: #252525;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 12px;
+        }
+
+
+        /* ==============================
+           HEADER
+           ============================== */
+
+        .header {
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            color: white;
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-title {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+
+        /* ==============================
+           CARD
+           ============================== */
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+
+        /* ==============================
+           SEQUENCE
+           ============================== */
+
+        .sequence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sequence-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f8fb;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .sequence-number {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: #7b2cbf;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .sequence-item select {
+            flex: 1;
+        }
+
+
+        /* ==============================
+           FORM
+           ============================== */
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        select,
+        input[type="date"] {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #d4d4d8;
+            border-radius: 10px;
+            padding: 0 12px;
+            background: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        select:focus,
+        input[type="date"]:focus {
+            border-color: #7b2cbf;
+            box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.10);
+        }
+
+        .btn {
+            width: 100%;
+            height: 46px;
+            border: 0;
+            border-radius: 10px;
+            background: #7b2cbf;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+
+        /* ==============================
+           CALENDAR HEADER
+           ============================== */
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .month-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .month-btn {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 9px;
+            background: #f0ebf6;
+            color: #7b2cbf;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        /* ==============================
+           CALENDAR
+           ============================== */
+
+        .calendar-wrapper {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .calendar {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 3px;
+            table-layout: fixed;
+        }
+
+        .calendar th {
+            font-size: 11px;
+            color: #777;
+            padding: 6px 0;
+        }
+
+        .calendar td {
+            height: 72px;
+            vertical-align: top;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 5px 3px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .date-number {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        .duty {
+            width: 100%;
+            border-radius: 6px;
+            padding: 5px 2px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+
+        /* ==============================
+           EMPLOYEE COLORS
+           ============================== */
+
+        .kusum {
+            background: #eadcff;
+            color: #6a1b9a;
+        }
+
+        .Vandana {
+            background: #ffdbea;
+            color: #ad1457;
+        }
+
+        .Sunita {
+            background: #dcecff;
+            color: #1565c0;
+        }
+
+
+        /* ==============================
+           TODAY
+           ============================== */
+
+        .today {
+            outline: 2px solid #7b2cbf;
+            outline-offset: -2px;
+        }
+
+        .today .date-number {
+            color: #7b2cbf;
+        }
+
+
+        /* ==============================
+           EMPTY CALENDAR CELL
+           ============================== */
+
+        .empty-cell {
+            background: transparent !important;
+            cursor: default !important;
+        }
+
+
+        /* ==============================
+           LEGEND
+           ============================== */
+
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .legend-kusum {
+            background: #eadcff;
+        }
+
+        .legend-Vandana {
+            background: #ffdbea;
+        }
+
+        .legend-Sunita {
+            background: #dcecff;
+        }
+
+
+        /* ==============================
+           SELECTED DATE INFO
+           ============================== */
+
+        .selected-info {
+            background: #f7f2fb;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .selected-info strong {
+            color: #7b2cbf;
+        }
+
+
+        /* ==============================
+           DESKTOP
+           ============================== */
+
+        @media (min-width: 700px) {
+
+            .container {
+                padding: 25px;
+            }
+
+            .header {
+                padding: 22px;
+            }
+
+            .header-title {
+                font-size: 25px;
+            }
+
+            .setup-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .calendar td {
+                height: 95px;
+                padding: 7px;
+            }
+
+            .date-number {
+                font-size: 13px;
+            }
+
+            .duty {
+                font-size: 12px;
+                padding: 7px 3px;
+            }
+
+            .calendar th {
+                font-size: 13px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+            padding: 4px 0 12px;
+        }
+
+    </style>
+
+</head>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker
+            .register("service-worker.js")
+            .then(function () {
+                console.log("Service Worker registered");
+            })
+            .catch(function (error) {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
+</script>
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =====================================
+         HEADER
+         ===================================== -->
+
+    <div class="header">
+
+        <div class="header-title">
+            👩‍⚕️🩺 Nursing Officer Duty Schedule
+        </div>
+
+        <div class="header-subtitle">
+            Manage and view monthly duty assignments
+        </div>
+
+    </div>
+
+
+    <div class="setup-grid">
+
+        <!-- =====================================
+             DUTY SEQUENCE
+             ===================================== -->
+
+        <div class="card">
+            <div class="section-title">🔄 Duty Sequence</div>
+            <div class="sequence-list">
+
+                <!-- SEQUENCE 1 -->
+
+                <div class="sequence-item">
+                    <div class="sequence-number">1</div>
+                    <select id="sequence1">
+                        <option value="1">Kusum</option>
+                        <option value="2">Vandana</option>
+                        <option value="3">Sunita</option>
+                    </select>
+                </div>
+
+
+                <!-- SEQUENCE 2 -->
+
+                <div class="sequence-item">
+                    <div class="sequence-number">2</div>
+                    <select id="sequence2">
+                        <option value="2">Vandana</option>
+                        <option value="1">Kusum</option>
+                        <option value="3">Sunita</option>
+                    </select>
+                </div>
+
+
+                <!-- SEQUENCE 3 -->
+
+                <div class="sequence-item">
+                    <div class="sequence-number">3</div>
+                    <select id="sequence3">
+                        <option value="3">Sunita</option>
+                        <option value="1">Kusum</option>
+                        <option value="2">Vandana
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- =====================================
+             ASSIGN DUTY
+             ===================================== -->
+
+        <div class="card">
+
+            <div class="section-title">
+                👤 Assign Duty
+            </div>
+
+
+            <!-- EMPLOYEE -->
+
+            <div class="form-group">
+
+                <label class="form-label">Employee Name</label>
+
+                <select id="employee">
+                    <option value="">Select Employee </option>
+                    <option value="1">Kusum</option>
+                    <option value="2">Vandana</option>
+                    <option value="3">Sunita</option>
+                </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Duty Date
+                </label>
+
+
+                <input type="date"
+                       id="dutyDate">
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button class="btn"
+                    type="button"
+                    onclick="assignDuty()">
+
+                + Assign Duty
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================
+         CALENDAR
+         ===================================== -->
+
+    <div class="card">
+
+
+        <!-- CALENDAR HEADER -->
+
+        <div class="calendar-header">
+
+
+            <button class="month-btn"
+                    type="button"
+                    onclick="previousMonth()">
+
+                ‹
+
+            </button>
+
+
+            <div id="monthTitle"
+                 class="month-title">
+            </div>
+
+
+            <button class="month-btn"
+                    type="button"
+                    onclick="nextMonth()">
+
+                ›
+
+            </button>
+
+
+        </div>
+
+
+        <!-- SELECTED DATE -->
+
+        <div class="selected-info">
+
+            Selected Date:
+
+            <strong id="selectedDateText">
+                None
+            </strong>
+
+        </div>
+
+
+        <!-- CALENDAR -->
+
+        <div class="calendar-wrapper">
+
+            <table class="calendar">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>MON</th>
+                        <th>TUE</th>
+                        <th>WED</th>
+                        <th>THU</th>
+                        <th>FRI</th>
+                        <th>SAT</th>
+                        <th>SUN</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="calendarBody">
+                </tbody>
+
+
+            </table>
+
+        </div>
+
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+
+            <div class="legend-item">
+
+                <span class="legend-color legend-kusum">
+                </span>
+
+                Kusum
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span class="legend-color legend-Vandana">
+                </span>
+
+                Vandana
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span class="legend-color legend-Sunita">
+                </span>
+
+                Sunita
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================================
+   EMPLOYEE MASTER
+   =========================================================
+
+   IMPORTANT:
+
+   Employee ID is the actual value used by the application.
+
+   Employee name is only for display.
+
+   In future this object can easily be replaced by
+   employee data received from your Spring Controller/API.
+   ========================================================= */
+
+const employees = {
+
+    1: {
+        id: 1,
+        name: "Kusum",
+        cssClass: "kusum"
+    },
+
+    2: {
+        id: 2,
+        name: "Vandana",
+        cssClass: "Vandana"
+    },
+
+    3: {
+        id: 3,
+        name: "Sunita",
+        cssClass: "Sunita"
+    }
+
+};
+
+
+/* =========================================================
+   GLOBAL VARIABLES
+   ========================================================= */
+
+let currentDate = new Date();
+
+
+const monthNames = [
+
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+
+];
+
+
+/*
+ * Starting point of the schedule.
+ *
+ * Example:
+ *
+ * Date       = 19-Aug-2026
+ * Employee   = Kusum
+ *
+ * The complete calendar is calculated from this point.
+ */
+
+let scheduleStartDate = null;
+
+let scheduleStartIndex = null;
+
+
+/* =========================================================
+   INITIALIZE PAGE
+   ========================================================= */
+
+window.onload = function () {
+
+
+    const today = new Date();
+
+
+    const yyyy =
+        today.getFullYear();
+
+
+    const mm =
+        String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+
+    const dd =
+        String(
+            today.getDate()
+        ).padStart(2, "0");
+
+
+    /*
+     * Default date = today
+     */
+
+    document.getElementById("dutyDate").value =
+        `${yyyy}-${mm}-${dd}`;
+
+
+    document.getElementById("selectedDateText")
+        .textContent =
+        formatDisplayDate(today);
+
+
+    /*
+     * Generate calendar
+     */
+
+    renderCalendar();
+
+};
+
+
+/* =========================================================
+   GET DUTY SEQUENCE
+   =========================================================
+
+   Returns employee IDs.
+
+   Example:
+
+   [1, 2, 3]
+
+   or
+
+   [1, 1, 3]
+
+   or
+
+   [2, 2, 2]
+
+   or
+
+   [1, 3, 1]
+
+   Duplicate employee IDs are completely allowed.
+   ========================================================= */
+
+function getSequence() {
+
+
+    return [
+
+        Number(
+            document.getElementById("sequence1").value
+        ),
+
+        Number(
+            document.getElementById("sequence2").value
+        ),
+
+        Number(
+            document.getElementById("sequence3").value
+        )
+
+    ];
+
+}
+
+
+/* =========================================================
+   ASSIGN STARTING DUTY
+   ========================================================= */
+
+function assignDuty() 
+{
+    /*
+     * Employee ID
+     */
+    const employeeId =
+        Number(
+            document.getElementById("employee").value
+        );
+
+
+    /*
+     * Starting date
+     */
+
+    const date =
+        document.getElementById("dutyDate").value;
+
+
+    /* -----------------------------------------
+       VALIDATION
+       ----------------------------------------- */
+
+    if (!employeeId) 
+    {
+        alert("Please select employee.");
+        return;
+    }
+
+    if (!date) 
+    {
+        alert("Please select duty date.");
+        return;
+    }
+
+    /*
+     * Get sequence
+     */
+
+    const sequence = getSequence();
+
+    /*
+     * Find employee ID in sequence.
+     *
+     * IMPORTANT:
+     *
+     * Duplicate IDs are allowed.
+     *
+     * Example:
+     *
+     * [1, 1, 3]
+     *
+     * Selecting employee 1
+     * starts from position 1.
+     */
+
+    const startIndex =
+        sequence.findIndex(
+            function (id) {
+
+                return id === employeeId;
+
+            }
+        );
+
+
+    /*
+     * Employee does not exist in sequence
+     */
+
+    if (startIndex === -1) {
+
+        alert(
+            "Selected employee is not present in duty sequence."
+        );
+
+        return;
+    }
+
+
+    /*
+     * Save schedule starting point
+     */
+
+    scheduleStartDate =
+        date;
+
+
+    scheduleStartIndex =
+        startIndex;
+
+
+    /*
+     * Open selected month
+     */
+
+    currentDate =
+        new Date(
+            date + "T00:00:00"
+        );
+
+
+    /*
+     * Display selected date
+     */
+
+    document.getElementById("selectedDateText")
+        .textContent =
+        formatDisplayDate(currentDate);
+
+
+    /*
+     * Rebuild calendar
+     */
+
+    renderCalendar();
+
+
+    /*
+     * Clear selection
+     */
+
+   // document.getElementById("employee").value = "";
+
+}
+
+
+/* =========================================================
+   GET EMPLOYEE ID FOR ANY DATE
+   ========================================================= */
+
+function getDutyForDate(date) {
+
+
+    /*
+     * No schedule generated yet
+     */
+
+    if (
+        scheduleStartDate === null ||
+        scheduleStartIndex === null
+    ) {
+
+        return null;
+
+    }
+
+
+    /*
+     * Current sequence
+     */
+
+    const sequence =
+        getSequence();
+
+
+    /*
+     * Starting date
+     */
+
+    const startDate =
+        new Date(
+            scheduleStartDate +
+            "T00:00:00"
+        );
+
+
+    /*
+     * Difference in days
+     *
+     * Future date  -> positive
+     * Past date    -> negative
+     */
+
+    const difference =
+        Math.round(
+
+            (
+                date.getTime()
+                -
+                startDate.getTime()
+            )
+
+            /
+
+            (
+                1000 *
+                60 *
+                60 *
+                24
+            )
+
+        );
+
+
+    /*
+     * Sequence length
+     */
+
+    const sequenceLength =
+        sequence.length;
+
+
+    /*
+     * Calculate sequence position
+     */
+
+    let index =
+
+        (
+            scheduleStartIndex
+            +
+            difference
+        )
+        %
+        sequenceLength;
+
+
+    /*
+     * JavaScript can return negative modulo.
+     *
+     * Example:
+     *
+     * -1 % 3 = -1
+     *
+     * We need:
+     *
+     * 2
+     */
+
+    if (index < 0) {
+
+        index =
+            index +
+            sequenceLength;
+
+    }
+
+
+    /*
+     * Return employee ID
+     */
+
+    return sequence[index];
+
+}
+
+
+/* =========================================================
+   RENDER CALENDAR
+   ========================================================= */
+
+function renderCalendar() {
+
+
+    const year =
+        currentDate.getFullYear();
+
+
+    const month =
+        currentDate.getMonth();
+
+
+    /*
+     * Month title
+     */
+
+    document.getElementById("monthTitle")
+        .textContent =
+
+        monthNames[month]
+        +
+        " "
+        +
+        year;
+
+
+    /*
+     * First day of month
+     *
+     * Sunday = 0
+     * Monday = 1
+     * ...
+     */
+
+    const firstDay =
+        new Date(
+            year,
+            month,
+            1
+        ).getDay();
+
+
+    /*
+     * Convert so:
+     *
+     * Monday = 0
+     * Tuesday = 1
+     * ...
+     * Sunday = 6
+     */
+
+    const startDay =
+
+        firstDay === 0
+
+            ? 6
+
+            : firstDay - 1;
+
+
+    /*
+     * Number of days in month
+     */
+
+    const daysInMonth =
+        new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
+
+
+    /*
+     * Calendar body
+     */
+
+    const calendarBody =
+        document.getElementById(
+            "calendarBody"
+        );
+
+
+    calendarBody.innerHTML = "";
+
+
+    let day = 1;
+
+
+    /*
+     * Maximum 6 calendar rows
+     */
+
+    for (
+        let row = 0;
+        row < 6;
+        row++
+    ) {
+
+
+        const tr =
+            document.createElement("tr");
+
+
+        /*
+         * 7 days
+         */
+
+        for (
+            let col = 0;
+            col < 7;
+            col++
+        ) {
+
+
+            const td =
+                document.createElement("td");
+
+
+            /*
+             * Empty cell
+             *
+             * Before first date
+             * or after last date
+             */
+
+            if (
+
+                (
+                    row === 0
+                    &&
+                    col < startDay
+                )
+
+                ||
+
+                day > daysInMonth
+
+            ) {
+
+
+                td.className =
+                    "empty-cell";
+
+
+            }
+
+
+            else {
+
+
+                /*
+                 * Date in YYYY-MM-DD format
+                 */
+
+                const dateKey =
+
+                    year
+                    +
+                    "-"
+                    +
+                    String(
+                        month + 1
+                    ).padStart(
+                        2,
+                        "0"
+                    )
+                    +
+                    "-"
+                    +
+                    String(
+                        day
+                    ).padStart(
+                        2,
+                        "0"
+                    );
+
+
+                /*
+                 * Date object
+                 */
+
+                const dateObject =
+                    new Date(
+                        dateKey +
+                        "T00:00:00"
+                    );
+
+
+                /*
+                 * Date number
+                 */
+
+                const dateNumber =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                dateNumber.className =
+                    "date-number";
+
+
+                dateNumber.textContent =
+                    day;
+
+
+                td.appendChild(
+                    dateNumber
+                );
+
+
+                /*
+                 * --------------------------------
+                 * TODAY HIGHLIGHT
+                 * --------------------------------
+                 */
+
+                const today =
+                    new Date();
+
+
+                if (
+
+                    day === today.getDate()
+
+                    &&
+
+                    month === today.getMonth()
+
+                    &&
+
+                    year === today.getFullYear()
+
+                ) {
+
+                    td.classList.add(
+                        "today"
+                    );
+
+                }
+
+
+                /*
+                 * --------------------------------
+                 * GET DUTY EMPLOYEE ID
+                 * --------------------------------
+                 */
+
+                const employeeId =
+                    getDutyForDate(
+                        dateObject
+                    );
+
+
+                /*
+                 * --------------------------------
+                 * DISPLAY EMPLOYEE
+                 * --------------------------------
+                 */
+
+                if (
+                    employeeId !== null
+                ) {
+
+
+                    const employee =
+                        employees[
+                            employeeId
+                        ];
+
+
+                    if (employee) {
+
+
+                        const duty =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        /*
+                         * Employee-specific color
+                         */
+
+                        duty.className =
+                            "duty "
+                            +
+                            employee.cssClass;
+
+
+                        /*
+                         * Display employee NAME
+                         *
+                         * Internally employee ID
+                         */
+
+                        duty.textContent =
+                            employee.name;
+
+
+                        td.appendChild(
+                            duty
+                        );
+
+                    }
+
+                }
+
+
+                /*
+                 * --------------------------------
+                 * CLICK CALENDAR DATE
+                 * --------------------------------
+                 */
+
+                td.onclick =
+                    function () {
+
+
+                        /*
+                         * Put clicked date
+                         * into date field
+                         */
+
+                        document.getElementById(
+                            "dutyDate"
+                        ).value =
+                            dateKey;
+
+
+                        /*
+                         * Update selected date
+                         */
+
+                        document.getElementById(
+                            "selectedDateText"
+                        ).textContent =
+
+                            formatDisplayDate(
+                                dateObject
+                            );
+
+
+                        /*
+                         * Get calculated employee ID
+                         */
+
+                        const clickedEmployeeId =
+                            getDutyForDate(
+                                dateObject
+                            );
+
+
+                        /*
+                         * Select employee by ID
+                         */
+
+                        if (
+                            clickedEmployeeId !== null
+                        ) {
+
+
+                            document.getElementById(
+                                "employee"
+                            ).value =
+
+                                clickedEmployeeId;
+
+                        }
+
+                    };
+
+
+                day++;
+
+
+            }
+
+
+            tr.appendChild(
+                td
+            );
+
+        }
+
+
+        calendarBody.appendChild(
+            tr
+        );
+
+
+        /*
+         * Stop after final date
+         */
+
+        if (
+            day > daysInMonth
+        ) {
+
+            break;
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   PREVIOUS MONTH
+   ========================================================= */
+
+function previousMonth() {
+
+
+    currentDate.setMonth(
+
+        currentDate.getMonth()
+        -
+        1
+
+    );
+
+
+    renderCalendar();
+
+}
+
+
+/* =========================================================
+   NEXT MONTH
+   ========================================================= */
+
+function nextMonth() {
+
+
+    currentDate.setMonth(
+
+        currentDate.getMonth()
+        +
+        1
+
+    );
+
+
+    renderCalendar();
+
+}
+
+
+/* =========================================================
+   FORMAT DATE
+   ========================================================= */
+
+function formatDisplayDate(date) {
+
+
+    const day =
+
+        String(
+            date.getDate()
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    const month =
+
+        monthNames[
+            date.getMonth()
+        ]
+        .substring(
+            0,
+            3
+        );
+
+
+    const year =
+        date.getFullYear();
+
+
+    return (
+
+        day
+        +
+        "-"
+        +
+        month
+        +
+        "-"
+        +
+        year
+
+    );
+
+}
+
+
+/* =========================================================
+   SEQUENCE CHANGE
+   =========================================================
+
+   Changing sequence immediately recalculates calendar.
+   ========================================================= */
+
+document.getElementById(
+    "sequence1"
+)
+.addEventListener(
+    "change",
+    function () {
+
+        renderCalendar();
+
+    }
+);
+
+
+document.getElementById(
+    "sequence2"
+)
+.addEventListener(
+    "change",
+    function () {
+
+        renderCalendar();
+
+    }
+);
+
+
+document.getElementById(
+    "sequence3"
+)
+.addEventListener(
+    "change",
+    function () {
+
+        renderCalendar();
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+<footer class="footer">
+    © 2026 All Rights Reserved | Anand Maurya
+</footer>
+
+</html>
